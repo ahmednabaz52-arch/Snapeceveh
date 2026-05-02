@@ -1,0 +1,28 @@
+import json
+import time
+import urllib.request
+
+TOKEN = "8657062465:AAGLz2O4qaDF-liiXJEt-IBi2pmNoV1XtDM"
+BASE_URL = f"https://api.telegram.org/bot{TOKEN}/"
+
+def main():
+    print("🚀 بۆتەکە ئامادەیە بۆ وەرگرتنی وێنەکان...")
+    offset = 0
+    while True:
+        try:
+            # گەڕان بەدوای نامە و وێنە نوێیەکاندا
+            url = BASE_URL + f"getUpdates?timeout=10&offset={offset}"
+            req = urllib.request.Request(url)
+            with urllib.request.urlopen(req) as response:
+                updates = json.loads(response.read().decode("utf-8"))
+                if updates.get("ok") and updates.get("result"):
+                    for update in updates["result"]:
+                        offset = update["update_id"] + 1
+                        print("🔔 نامەیەکی نوێ یان وێنەیەک گەیشت!")
+        except KeyboardInterrupt:
+            break
+        except Exception as e:
+            time.sleep(1)
+
+if __name__ == "__main__":
+    main()
